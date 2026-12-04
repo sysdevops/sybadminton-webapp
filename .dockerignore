@@ -1,0 +1,31 @@
+# Dependencies & build output (được cài/build lại trong image)
+node_modules
+dist
+dist-ssr
+build
+coverage
+*.tsbuildinfo
+
+# Env cục bộ — truyền qua build args / runtime env thay vì copy vào image
+.env
+.env.local
+.env.*.local
+.env.production
+
+# VCS, editor, OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+*.log
+npm-debug.log*
+
+# Docker
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+
+# Docs
+README.md
+LICENSE
