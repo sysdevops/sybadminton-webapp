@@ -128,3 +128,41 @@ export interface ApiErrorBody {
   code?: string
   details?: unknown
 }
+
+// ===== Học viên (trang chủ) =====
+
+export type CalendarDayStatus = 'attended' | 'leave' | 'upcoming'
+
+export interface AttendanceCalendarDay {
+  date: string // YYYY-MM-DD
+  status: CalendarDayStatus
+}
+
+export interface AttendanceCalendar {
+  month: string // YYYY-MM
+  days: AttendanceCalendarDay[] // chỉ các ngày có sự kiện
+}
+
+export interface StudentMonthStats {
+  month: string
+  daysAttended: number
+  deltaFromLastMonth: number
+  attendedSessions: number
+  expectedSessions: number
+  attendanceRate: number // 0..100
+  privateSessions: number
+  groupSessions: number
+}
+
+export interface TodayCheckIn {
+  date: string
+  checkedIn: boolean
+  checkedInAt?: string
+  classType?: 'group' | 'private'
+  studentCount?: number
+}
+
+export interface StudentCheckInPayload {
+  classType: 'group' | 'private'
+  studentCount: number
+}

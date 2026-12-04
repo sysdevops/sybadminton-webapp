@@ -43,27 +43,14 @@ export function CourtSettingsPanel({ initial }: { initial: CourtSettings }) {
         tag={<Tag tone="tertiary">{form.sessionDurationMinutes} phút/ca</Tag>}
         description="Thời lượng tiêu chuẩn cho lớp Thường và lớp Kèm riêng 1:1."
       >
-        <div className="grid grid-cols-2 gap-2 pt-2">
-          <label className="col-span-2 sm:col-span-1">
-            <span className="mb-1 block text-xs font-semibold text-on-surface-variant">Giờ mở – đóng cửa</span>
-            <TextInput
-              value={form.openingHours}
-              onChange={(e) => setForm((f) => ({ ...f, openingHours: e.target.value }))}
-              className="py-1.5"
-            />
-          </label>
-          <label className="col-span-2 sm:col-span-1">
-            <span className="mb-1 block text-xs font-semibold text-on-surface-variant">Phút / ca</span>
-            <TextInput
-              type="number"
-              min={30}
-              step={15}
-              value={form.sessionDurationMinutes}
-              onChange={(e) => setForm((f) => ({ ...f, sessionDurationMinutes: Number(e.target.value) }))}
-              className="py-1.5"
-            />
-          </label>
-        </div>
+        <label className="block pt-2">
+          <span className="mb-1 block text-xs font-semibold text-on-surface-variant">Giờ mở cửa – đóng cửa</span>
+          <TextInput
+            value={form.openingHours}
+            onChange={(e) => setForm((f) => ({ ...f, openingHours: e.target.value }))}
+            className="py-1.5"
+          />
+        </label>
       </PanelCard>
 
       <PanelCard
@@ -71,17 +58,8 @@ export function CourtSettingsPanel({ initial }: { initial: CourtSettings }) {
         tag={<Tag tone="secondary">{form.maxStudentsPerCourt} HV/Sân</Tag>}
         description="Giới hạn học viên cho mỗi sân lớp Thường để đảm bảo chất lượng."
       >
-        <div className="flex items-end justify-between gap-3 pt-2">
-          <TextInput
-            type="number"
-            aria-label="Sĩ số tối đa"
-            min={1}
-            max={12}
-            value={form.maxStudentsPerCourt}
-            onChange={(e) => setForm((f) => ({ ...f, maxStudentsPerCourt: Number(e.target.value) }))}
-            className="w-20! py-1.5"
-          />
-          <Button size="sm" className="shrink-0 text-xs font-bold" loading={update.isPending} onClick={save}>
+        <div className="flex justify-end pt-2">
+          <Button size="sm" className="text-xs font-bold" loading={update.isPending} onClick={save}>
             Lưu cấu hình sân
           </Button>
         </div>

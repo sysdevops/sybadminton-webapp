@@ -10,6 +10,7 @@ import type {
 } from '@/types'
 import { toISODate } from '@/lib/format'
 import * as db from './db'
+import { studentRoutes } from './student'
 import { MockHttpError, type MockRoute } from './types'
 
 const normalize = (s: string) =>
@@ -141,4 +142,7 @@ export const routes: MockRoute[] = [
     },
   },
   { method: 'GET', path: '/roles', handler: () => db.roles },
+
+  // ---------- Học viên ----------
+  ...studentRoutes,
 ]
