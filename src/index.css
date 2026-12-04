@@ -47,52 +47,69 @@
   --sy-outline: #74796e;
   --sy-outline-variant: #c4c8bc;
 
+  /* Thanh header có màu riêng, tách khỏi nền trang */
+  --sy-header-bg: #2f5a3d;
+  --sy-on-header: #ffffff;
+  --sy-on-header-muted: rgba(255, 255, 255, 0.78);
+  --sy-header-hover: rgba(255, 255, 255, 0.12);
+  --sy-header-accent: #c8e8d0;
+  --sy-header-border: #264a32;
+
   --sy-card-shadow: 0 4px 20px rgba(46, 50, 48, 0.06);
   color-scheme: light;
 }
 
+/* Dark mode: tông đen – xanh dương (navy) */
 .dark {
-  --sy-primary: #8ecf9e;
-  --sy-on-primary: #00391c;
-  --sy-primary-container: #2a6038;
-  --sy-on-primary-container: #c8e8d0;
-  --sy-primary-fixed: #1f4a2c;
-  --sy-on-primary-fixed: #c8e8d0;
-  --sy-on-primary-fixed-variant: #a8dcb4;
-  --sy-inverse-primary: #4a7c59;
+  --sy-primary: #6ea8fe;
+  --sy-on-primary: #04213f;
+  --sy-primary-container: #1d3d6b;
+  --sy-on-primary-container: #d6e6ff;
+  --sy-primary-fixed: #15305a;
+  --sy-primary-fixed-dim: #8fbcff;
+  --sy-on-primary-fixed: #d6e6ff;
+  --sy-on-primary-fixed-variant: #a9cbff;
+  --sy-inverse-primary: #2563b0;
 
-  --sy-secondary: #d4ccbf;
-  --sy-on-secondary: #2f2a22;
-  --sy-secondary-container: #3d382f;
-  --sy-on-secondary-container: #e6ddd0;
+  --sy-secondary: #c3cbe0;
+  --sy-on-secondary: #1a2235;
+  --sy-secondary-container: #1e2a44;
+  --sy-on-secondary-container: #d6def0;
 
-  --sy-tertiary: #dcc48e;
+  --sy-tertiary: #e5c77f;
   --sy-on-tertiary: #3c2e0a;
-  --sy-tertiary-container: #554020;
-  --sy-tertiary-fixed: #4a3a17;
+  --sy-tertiary-container: #4a3a17;
+  --sy-tertiary-fixed: #33301f;
   --sy-on-tertiary-fixed: #f8e0a8;
   --sy-on-tertiary-fixed-variant: #f0d79c;
 
-  --sy-error: #ffb3ae;
+  --sy-error: #ff9e99;
   --sy-on-error: #680006;
-  --sy-error-container: #8c1d1c;
+  --sy-error-container: #5c1a22;
   --sy-on-error-container: #ffdad8;
 
-  --sy-background: #161917;
-  --sy-surface: #161917;
-  --sy-surface-container-lowest: #1d211f;
-  --sy-surface-container-low: #222624;
-  --sy-surface-container: #272b29;
-  --sy-surface-container-high: #313532;
-  --sy-surface-container-highest: #3b3f3c;
-  --sy-on-surface: #e4e2dc;
-  --sy-on-surface-variant: #c2c6bf;
-  --sy-inverse-surface: #e4e2dc;
-  --sy-inverse-on-surface: #2e3230;
-  --sy-outline: #8c9187;
-  --sy-outline-variant: #434841;
+  --sy-background: #0a0f1c;
+  --sy-surface: #0a0f1c;
+  --sy-surface-container-lowest: #0f1729;
+  --sy-surface-container-low: #121b30;
+  --sy-surface-container: #172239;
+  --sy-surface-container-high: #1d2a45;
+  --sy-surface-container-highest: #253452;
+  --sy-on-surface: #e3e9f5;
+  --sy-on-surface-variant: #a6b3ca;
+  --sy-inverse-surface: #e3e9f5;
+  --sy-inverse-on-surface: #121b30;
+  --sy-outline: #6b7a94;
+  --sy-outline-variant: #26334d;
 
-  --sy-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --sy-header-bg: #0c1a36;
+  --sy-on-header: #f1f5ff;
+  --sy-on-header-muted: rgba(214, 226, 255, 0.7);
+  --sy-header-hover: rgba(255, 255, 255, 0.08);
+  --sy-header-accent: #6ea8fe;
+  --sy-header-border: #1d2d50;
+
+  --sy-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -138,8 +155,15 @@
   --color-outline: var(--sy-outline);
   --color-outline-variant: var(--sy-outline-variant);
 
-  --font-headline: 'Literata', serif;
-  --font-body: 'Nunito Sans', sans-serif;
+  --color-header: var(--sy-header-bg);
+  --color-on-header: var(--sy-on-header);
+  --color-on-header-muted: var(--sy-on-header-muted);
+  --color-header-hover: var(--sy-header-hover);
+  --color-header-accent: var(--sy-header-accent);
+  --color-header-border: var(--sy-header-border);
+
+  --font-headline: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
@@ -153,6 +177,17 @@
     font-family: var(--font-body);
     background-color: var(--color-background);
     color: var(--color-on-surface);
+  }
+  body {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
   }
   ::selection {
     background: var(--color-primary-fixed);
@@ -172,4 +207,135 @@
   direction: ltr;
   user-select: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ----- Animations ----- */
+@keyframes sy-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sy-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sy-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sy-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sy-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sy-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@utility animate-page-in {
+  animation: sy-page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-fade-in {
+  animation: sy-fade-in 0.25s ease-out both;
+}
+@utility animate-slide-down {
+  animation: sy-slide-down 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-pop-in {
+  animation: sy-pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-toast-in {
+  animation: sy-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-float {
+  animation: sy-float 4s ease-in-out infinite;
+}
+
+/* Các khối con xuất hiện lần lượt */
+.stagger > * {
+  animation: sy-page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+.stagger > *:nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+/* Hiện dần khi cuộn tới (xem components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Modal mở với hiệu ứng */
+dialog[open] {
+  animation: sy-pop-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+dialog[open]::backdrop {
+  animation: sy-fade-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

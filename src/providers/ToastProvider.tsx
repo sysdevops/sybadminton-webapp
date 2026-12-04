@@ -32,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             className={clsx(
-              'flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-soft',
+              'animate-toast-in flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-soft',
               t.kind === 'success' && 'bg-primary text-on-primary',
               t.kind === 'error' && 'bg-error text-on-error',
               t.kind === 'info' && 'bg-inverse-surface text-inverse-on-surface',

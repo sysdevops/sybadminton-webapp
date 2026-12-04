@@ -50,9 +50,9 @@ export function SettingsSection() {
               aria-selected={active === t.key}
               onClick={() => setActive(t.key)}
               className={clsx(
-                'flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition-all',
+                'flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition-all duration-300 active:scale-95',
                 active === t.key
-                  ? 'bg-primary font-bold text-on-primary'
+                  ? 'bg-primary font-bold text-on-primary shadow-md shadow-primary/25'
                   : 'bg-surface-container font-semibold text-on-surface-variant hover:bg-surface-container-high',
               )}
             >
@@ -61,7 +61,9 @@ export function SettingsSection() {
             </button>
           ))}
         </div>
-        <div role="tabpanel">{renderPanel()}</div>
+        <div key={active} role="tabpanel" className="animate-page-in">
+          {renderPanel()}
+        </div>
       </Card>
     </section>
   )
