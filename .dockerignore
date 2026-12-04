@@ -29,3 +29,7 @@ docker-compose*.yml
 # Docs
 README.md
 LICENSE
+
+# Deploy config (không cần trong build context)
+deploy/.env
+deploy/*.md

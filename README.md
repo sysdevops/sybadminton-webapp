@@ -20,6 +20,15 @@ npm run build    # typecheck + build production
 npm run lint
 ```
 
+## Docker
+
+```bash
+cd deploy && cp .env.example .env && docker compose up -d --build
+# Mở http://localhost:8080
+```
+
+Chi tiết xem [deploy/README.md](deploy/README.md).
+
 ## Tích hợp API
 
 Mọi request đi qua một axios instance duy nhất (`src/api/client.ts`). Instance này tự gắn Bearer token, chuẩn hoá lỗi về `ApiError`, và tự đăng xuất khi gặp lỗi 401.

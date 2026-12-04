@@ -1,0 +1,25 @@
+name: sybadminton
+
+services:
+  webapp:
+    image: ${WEBAPP_IMAGE:-sybadminton-webapp}:${WEBAPP_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_USE_MOCK: ${VITE_USE_MOCK:-false}
+    container_name: sybadminton-webapp
+    restart: unless-stopped
+    ports:
+      - "${WEBAPP_PORT:-8080}:80"
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://backend:8080}
+
+  # Khi có backend, bỏ comment và chỉnh lại cho phù hợp.
+  # Tên service "backend" khớp với API_UPSTREAM mặc định.
+  # backend:
+  #   image: sybadminton-api:latest
+  #   restart: unless-stopped
+  #   expose:
+  #     - "8080"
